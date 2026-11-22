@@ -16,4 +16,8 @@
         android:id="@+id/profile"
         android:icon="@drawable/ic_profile"
         android:title="Profil" />
+    <item
+        android:id="@+id/catatan"
+        android:icon="@drawable/ic_notes"
+        android:title="Catatan" />
 </menu>

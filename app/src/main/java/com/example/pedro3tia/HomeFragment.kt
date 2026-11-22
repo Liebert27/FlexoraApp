@@ -8,6 +8,8 @@ import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.example.pedro3tia.databinding.FragmentHomeBinding
+import android.content.Intent
+import com.example.pedro3tia.Pustaka.PustakaGerakanActivity
 
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
@@ -27,6 +29,10 @@ class HomeFragment : Fragment() {
         // ikon dari URL internet
         fun loadIcon(target: ImageView, url: String) {
             Glide.with(this).load(url).into(target)
+        }
+
+        binding.btnMulaiLatihan.setOnClickListener {
+            startActivity(Intent(requireContext(), PustakaGerakanActivity::class.java))
         }
 
         loadIcon(binding.imgSearch,

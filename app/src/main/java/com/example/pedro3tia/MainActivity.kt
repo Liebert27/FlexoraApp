@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
+import com.example.pedro3tia.Catatan.CatatanFragment
 import com.example.pedro3tia.Home.HomeFragment
 import com.example.pedro3tia.Profile.ProfileFragment
 import com.example.pedro3tia.Program.ProgramFragment
@@ -69,6 +70,10 @@ class MainActivity : AppCompatActivity() {
                 }
                 R.id.profile -> {
                     replaceFragment(ProfileFragment())
+                    true
+                }
+                R.id.catatan -> {
+                    replaceFragment(CatatanFragment())
                     true
                 }
                 else -> false // false jika item tidak dikenal

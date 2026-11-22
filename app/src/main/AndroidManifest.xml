@@ -42,6 +42,12 @@
             android:name=".Tutorial.TutorialActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Pustaka.PustakaGerakanActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Catatan.CatatanFormActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
