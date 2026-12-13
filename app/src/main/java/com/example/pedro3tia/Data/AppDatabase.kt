@@ -5,15 +5,18 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.pedro3tia.Data.Dao.CatatanDao
+import com.example.pedro3tia.Data.Dao.WorkoutReportDao
 import com.example.pedro3tia.Data.Entity.CatatanEntity
+import com.example.pedro3tia.Data.Entity.WorkoutReportEntity
 
 @Database(
-    entities = [CatatanEntity::class],
-    version = 1,
+    entities = [CatatanEntity::class, WorkoutReportEntity::class],
+    version = 2,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun catatanDao(): CatatanDao
+    abstract fun workoutReportDao(): WorkoutReportDao
 
     companion object {
         @Volatile
@@ -25,7 +28,8 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "flexora_database"
-                ).build().also { INSTANCE = it }
+                ).fallbackToDestructiveMigration(true)
+                    .build().also { INSTANCE = it }
             }
     }
 }

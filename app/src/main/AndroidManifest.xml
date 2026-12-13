@@ -48,6 +48,17 @@
         <activity
             android:name=".Catatan.CatatanFormActivity"
             android:exported="false" />
+        <activity
+            android:name=".Workout.WorkoutSessionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Workout.WorkoutCompletedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Workout.WorkoutReportActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

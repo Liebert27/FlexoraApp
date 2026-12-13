@@ -1,11 +1,13 @@
 package com.example.pedro3tia.Progress
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.pedro3tia.R
+import com.example.pedro3tia.Workout.WorkoutReportActivity
 import com.example.pedro3tia.databinding.FragmentProgressBinding
 
 class ProgressFragment : Fragment() {
@@ -36,6 +38,10 @@ class ProgressFragment : Fragment() {
 
         val adapter = ProgressAdapter(requireContext(), progressList)
         binding.listProgressItems.adapter = adapter
+
+        binding.btnOpenReport.setOnClickListener {
+            startActivity(Intent(requireContext(), WorkoutReportActivity::class.java))
+        }
     }
 
     override fun onDestroyView() {

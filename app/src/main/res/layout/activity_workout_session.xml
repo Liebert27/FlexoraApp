@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/charcoal"
+    tools:context=".Workout.WorkoutSessionActivity">
+
+    <!-- ==================== LAYAR GERAKAN AKTIF (REF 34 & 36) ==================== -->
+    <LinearLayout
+        android:id="@+id/layoutExercise"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/charcoal"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="20dp">
+
+        <!-- TOP BAR: Close, Progress Bar, Sound Toggle -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnCloseExercise"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tutup Sesi"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/off_white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ProgressBar
+                    android:id="@+id/progressWorkout"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:max="100"
+                    android:progress="20"
+                    android:progressDrawable="@drawable/bg_workout_progress" />
+
+                <TextView
+                    android:id="@+id/tvStepIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Gerakan 1 dari 5"
+                    android:textColor="@color/muted_gray"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnSoundToggle"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Suara Panduan"
+                android:padding="8dp"
+                android:src="@drawable/ic_volume_on"
+                app:tint="@color/off_white" />
+        </LinearLayout>
+
+        <!-- SEGMENTED TAB: Animasi | Panduan -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="14dp"
+            app:cardBackgroundColor="@color/slate"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tabAnimation"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@color/lime"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:id="@+id/tvTabAnimation"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Animasi"
+                        android:textColor="@color/charcoal"
+                        android:textSize="13sp" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tabGuide"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="@android:color/transparent"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp">
+
+                    <TextView
+                        android:id="@+id/tvTabGuide"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Panduan"
+                        android:textColor="@color/muted_gray"
+                        android:textSize="13sp" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- KARTU MEDIA: Ilustrasi Gerakan / Panduan Langkah -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardExerciseMedia"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="18dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Mode Animasi (Ilustrasi) -->
+                <ImageView
+                    android:id="@+id/imgExercise"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Ilustrasi Gerakan"
+                    android:padding="24dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/pushup" />
+
+                <!-- Mode Panduan (Instruksi & Otot Target) -->
+                <ScrollView
+                    android:id="@+id/scrollGuide"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@color/slate"
+                    android:fillViewport="true"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="TARGET OTOT"
+                            android:textColor="@color/lime"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvGuideMuscles"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Dada, Bahu, Trisep, Core"
+                            android:textColor="@color/off_white"
+                            android:textSize="15sp" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginVertical="14dp"
+                            android:background="@color/border" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="CARA MELAKUKAN"
+                            android:textColor="@color/lime"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvGuideSteps"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:lineSpacingExtra="5dp"
+                            android:textColor="@color/off_white"
+                            android:textSize="13sp" />
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            app:cardBackgroundColor="@color/charcoal"
+                            app:cardCornerRadius="14dp"
+                            app:cardElevation="0dp"
+                            app:strokeColor="@color/border"
+                            app:strokeWidth="1dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:text="TIPS PERNAPASAN"
+                                    android:textColor="@color/lime"
+                                    android:textSize="10sp" />
+
+                                <TextView
+                                    android:id="@+id/tvGuideBreathing"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:lineSpacingExtra="3dp"
+                                    android:textColor="@color/muted_gray"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+                    </LinearLayout>
+                </ScrollView>
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- NAMA GERAKAN + IKON INFO -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvExerciseName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Push-up"
+                android:textColor="@color/off_white"
+                android:textSize="22sp" />
+
+            <ImageButton
+                android:id="@+id/btnExerciseInfo"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Info Gerakan"
+                android:padding="5dp"
+                android:src="@drawable/ic_info"
+                app:tint="@color/muted_gray" />
+        </LinearLayout>
+
+        <!-- TARGET REPETISI / COUNTDOWN TIMER -->
+        <TextView
+            android:id="@+id/tvExerciseMetric"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/bebasneue"
+            android:letterSpacing="0.05"
+            android:text="X12"
+            android:textColor="@color/off_white"
+            android:textSize="58sp" />
+
+        <!-- TOMBOL UTAMA: SELESAI (REPS) / JEDA & LANJUTKAN (TIMER) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPrimaryAction"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="SELESAI"
+            android:textAllCaps="true"
+            android:textColor="@color/charcoal"
+            android:textSize="15sp"
+            app:backgroundTint="@color/lime"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_check"
+            app:iconGravity="textEnd"
+            app:iconPadding="8dp"
+            app:iconSize="20dp"
+            app:iconTint="@color/charcoal" />
+
+        <!-- TOMBOL BAWAH: SEBELUMNYA & LEWATI -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPrevious"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="Sebelumnya"
+                android:textAllCaps="false"
+                android:textColor="@color/off_white"
+                android:textSize="13sp"
+                app:backgroundTint="@color/slate"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_skip_previous"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/lime"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkip"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:text="Lewati"
+                android:textAllCaps="false"
+                android:textColor="@color/off_white"
+                android:textSize="13sp"
+                app:backgroundTint="@color/slate"
+                app:cornerRadius="24dp"
+                app:icon="@drawable/ic_skip_next"
+                app:iconGravity="textEnd"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/lime"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ==================== LAYAR ISTIRAHAT / REST (REF 35) ==================== -->
+    <LinearLayout
+        android:id="@+id/layoutRest"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/lime"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp"
+        android:visibility="gone">
+
+        <!-- TOP BAR: Tombol Tutup -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnCloseRest"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tutup Sesi"
+                android:padding="8dp"
+                android:src="@drawable/ic_close"
+                app:tint="@color/charcoal" />
+        </LinearLayout>
+
+        <!-- HEADER GERAKAN SELANJUTNYA -->
+        <TextView
+            android:id="@+id/tvNextProgress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Selanjutnya 2/5"
+            android:textColor="#CC17191C"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvNextExerciseTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="Plank  40d"
+                android:textColor="@color/charcoal"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnRestInfo"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="6dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Info Gerakan Berikutnya"
+                android:padding="5dp"
+                android:src="@drawable/ic_info"
+                app:tint="@color/charcoal" />
+        </LinearLayout>
+
+        <!-- KARTU PREVIEW GERAKAN BERIKUTNYA -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="20dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:id="@+id/imgNextExercise"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Preview Gerakan Berikutnya"
+                android:padding="24dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/plank" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- LABEL REST & TIMER -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="Istirahat"
+            android:textColor="@color/charcoal"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvRestTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/bebasneue"
+            android:letterSpacing="0.05"
+            android:text="00:15"
+            android:textColor="@color/charcoal"
+            android:textSize="62sp" />
+
+        <!-- TOMBOL BAWAH REST: + 10d & Lewati -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddRestTime"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="+ 10d"
+                android:textAllCaps="false"
+                android:textColor="@color/charcoal"
+                android:textSize="15sp"
+                app:backgroundTint="@android:color/transparent"
+                app:cornerRadius="26dp"
+                app:strokeColor="@color/charcoal"
+                app:strokeWidth="2dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkipRest"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:text="Lewati"
+                android:textAllCaps="false"
+                android:textColor="@color/lime"
+                android:textSize="15sp"
+                app:backgroundTint="@color/charcoal"
+                app:cornerRadius="26dp"
+                app:icon="@drawable/ic_skip_next"
+                app:iconGravity="textEnd"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/lime" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

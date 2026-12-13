@@ -1,11 +1,12 @@
 package com.example.pedro3tia
 
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.pedro3tia.Workout.WorkoutSessionActivity
 import com.example.pedro3tia.databinding.ActivityProgramDetailBinding
 
 class ProgramDetailActivity : AppCompatActivity() {
@@ -29,9 +30,23 @@ class ProgramDetailActivity : AppCompatActivity() {
             finish()
         }
 
-        // Tombol Mulai Latihan (fitur latihan belum dibuat)
+        // Tombol Mulai Latihan -> buka sesi latihan dari gerakan pertama
         binding.btnMulaiLatihan.setOnClickListener {
-            Toast.makeText(this, "Fitur latihan segera hadir", Toast.LENGTH_SHORT).show()
+            startWorkoutAt(0)
         }
+
+        // Klik kartu gerakan tertentu untuk langsung mulai dari gerakan tersebut
+        binding.cardPushup.setOnClickListener { startWorkoutAt(0) }
+        binding.cardSquat.setOnClickListener { startWorkoutAt(1) }
+        binding.cardPlank.setOnClickListener { startWorkoutAt(2) }
+        binding.cardSitup.setOnClickListener { startWorkoutAt(3) }
+        binding.cardJumpingJack.setOnClickListener { startWorkoutAt(4) }
+    }
+
+    private fun startWorkoutAt(startIndex: Int) {
+        val intent = Intent(this, WorkoutSessionActivity::class.java).apply {
+            putExtra(WorkoutSessionActivity.EXTRA_START_INDEX, startIndex)
+        }
+        startActivity(intent)
     }
 }

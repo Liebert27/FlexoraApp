@@ -1,0 +1,114 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp"
+    android:height="220dp"
+    android:viewportWidth="220"
+    android:viewportHeight="220">
+
+    <!-- Subtle glow circle behind trophy -->
+    <path
+        android:fillColor="#1AB7F34A"
+        android:pathData="M110,115m-76,0a76,76 0,1 1,152 0a76,76 0,1 1,-152 0" />
+
+    <!-- Confetti ribbons and stars -->
+    <path
+        android:fillColor="#B7F34A"
+        android:pathData="M48,66 L52,74 L60,75 L54,80 L55,88 L48,84 L41,88 L42,80 L36,75 L44,74 Z" />
+    <path
+        android:fillColor="#FFD13B"
+        android:pathData="M172,58 L175,65 L182,66 L177,70 L178,77 L172,74 L166,77 L167,70 L162,66 L169,65 Z" />
+    <path
+        android:fillColor="#FF7A45"
+        android:strokeColor="#FF7A45"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M28,118 Q36,110 44,116 T60,112" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#B7F34A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M162,118 Q170,110 178,118 T194,114" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF7A45"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M68,38 Q74,48 80,44 T90,54" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M150,36 Q142,46 136,42 T126,52" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M42,100 L48,94 L54,100 L48,106 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M178,94 L183,89 L188,94 L183,99 Z" />
+    <path
+        android:fillColor="#FFD13B"
+        android:pathData="M107,34 L112,29 L117,34 L112,39 Z" />
+    <path
+        android:fillColor="#B7F34A"
+        android:pathData="M166,142 L171,137 L176,142 L171,147 Z" />
+    <path
+        android:fillColor="#FFD13B"
+        android:pathData="M46,142 L50,138 L54,142 L50,146 Z" />
+
+    <!-- Trophy Left Handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:pathData="M74,80 C50,80 48,114 70,126 C77,130 82,130 86,128" />
+    <!-- Trophy Right Handle -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="9"
+        android:strokeLineCap="round"
+        android:pathData="M146,80 C170,80 172,114 150,126 C143,130 138,130 134,128" />
+
+    <!-- Trophy Cup Main Body -->
+    <path
+        android:fillColor="#FFC82C"
+        android:pathData="M72,66 L148,66 L144,116 C142,136 128,148 110,148 C92,148 78,136 76,116 Z" />
+    <!-- Trophy Cup Right Shade -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M110,66 L148,66 L144,116 C142,136 128,148 110,148 Z" />
+    <!-- Trophy Cup Highlight -->
+    <path
+        android:fillColor="#FFE58F"
+        android:pathData="M82,76 L92,76 L95,114 C96,124 100,132 106,136 C94,134 86,124 85,112 Z" />
+    <!-- Trophy Top Rim -->
+    <path
+        android:fillColor="#FFD84D"
+        android:pathData="M68,62 L152,62 C154,62 155,64 155,66 L155,68 C155,70 154,72 152,72 L68,72 C66,72 65,70 65,68 L65,66 C65,64 66,62 68,62 Z" />
+
+    <!-- Trophy Stem -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M102,146 L118,146 L122,172 L98,172 Z" />
+    <path
+        android:fillColor="#FFC82C"
+        android:pathData="M102,146 L110,146 L110,172 L98,172 Z" />
+    <!-- Stem Ring -->
+    <path
+        android:fillColor="#FFD84D"
+        android:pathData="M96,154 L124,154 C126,154 127,156 127,158 C127,160 126,162 124,162 L96,162 C94,162 93,160 93,158 C93,156 94,154 96,154 Z" />
+
+    <!-- Trophy Pedestal Base -->
+    <path
+        android:fillColor="#303840"
+        android:pathData="M82,172 L138,172 C140,172 142,174 142,176 L142,184 L78,184 L78,176 C78,174 80,172 82,172 Z" />
+    <path
+        android:fillColor="#424A52"
+        android:pathData="M72,184 L148,184 C150,184 152,186 152,188 L152,196 L68,196 L68,188 C68,186 70,184 72,184 Z" />
+    <!-- Lime Plaque on Base -->
+    <path
+        android:fillColor="#B7F34A"
+        android:pathData="M96,187 L124,187 C125,187 126,188 126,189 L126,192 C126,193 125,194 124,194 L96,194 C95,194 94,193 94,192 L94,189 C94,188 95,187 96,187 Z" />
+</vector>
