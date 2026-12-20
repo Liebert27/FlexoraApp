@@ -30,15 +30,50 @@
             android:scaleType="fitStart"
             android:src="@drawable/logo" />
 
-        <TextView
-            android:id="@+id/btnLogout"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
-            android:padding="10dp"
-            android:text="Logout"
-            android:textColor="@color/lime"
-            android:textSize="12sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/btnStore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="8dp">
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="Store"
+                    android:src="@drawable/ic_store"
+                    app:tint="@color/lime" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Store"
+                    android:textColor="@color/off_white"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="Logout"
+                android:textColor="@color/lime"
+                android:textSize="12sp" />
+        </LinearLayout>
     </com.google.android.material.appbar.MaterialToolbar>
 
     <!-- TEMPAT FRAGMENT -->

@@ -13,6 +13,7 @@ import com.example.pedro3tia.Home.HomeFragment
 import com.example.pedro3tia.Profile.ProfileFragment
 import com.example.pedro3tia.Program.ProgramFragment
 import com.example.pedro3tia.Progress.ProgressFragment
+import com.example.pedro3tia.Store.StoreActivity
 import com.example.pedro3tia.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -29,6 +30,11 @@ class MainActivity : AppCompatActivity() {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left, bars.top, bars.right, 0) // bottom = 0
             insets
+        }
+
+        // Buka menu Flexora Store
+        binding.btnStore.setOnClickListener {
+            startActivity(Intent(this, StoreActivity::class.java))
         }
 
         // Logout dan hapus status login

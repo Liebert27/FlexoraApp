@@ -10,6 +10,7 @@ import com.bumptech.glide.Glide
 import com.example.pedro3tia.databinding.FragmentHomeBinding
 import android.content.Intent
 import com.example.pedro3tia.Pustaka.PustakaGerakanActivity
+import com.example.pedro3tia.Store.StoreActivity
 
 class HomeFragment : Fragment() {
     private lateinit var binding: FragmentHomeBinding
@@ -33,6 +34,10 @@ class HomeFragment : Fragment() {
 
         binding.btnMulaiLatihan.setOnClickListener {
             startActivity(Intent(requireContext(), PustakaGerakanActivity::class.java))
+        }
+
+        binding.cardFlexoraStore.setOnClickListener {
+            startActivity(Intent(requireContext(), StoreActivity::class.java))
         }
 
         loadIcon(binding.imgSearch,
