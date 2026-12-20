@@ -5,9 +5,12 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.example.pedro3tia.R
+import com.example.pedro3tia.Workout.CalisthenicsWorkoutData
 import com.example.pedro3tia.Workout.WorkoutReportActivity
+import com.example.pedro3tia.Workout.WorkoutSessionActivity
 import com.example.pedro3tia.databinding.FragmentProgressBinding
 
 class ProgressFragment : Fragment() {
@@ -38,6 +41,25 @@ class ProgressFragment : Fragment() {
 
         val adapter = ProgressAdapter(requireContext(), progressList)
         binding.listProgressItems.adapter = adapter
+
+        binding.listProgressItems.setOnItemClickListener { _, _, position, _ ->
+            val item = progressList[position]
+            val exerciseIndex = CalisthenicsWorkoutData.getExercises()
+                .indexOfFirst { it.name == item.namaGerakan }
+                .coerceAtLeast(0)
+
+            AlertDialog.Builder(requireContext())
+                .setTitle(item.namaGerakan)
+                .setMessage("Jadwal: ${item.keterangan}\n\nIngin langsung memulai sesi latihan dari gerakan ini?")
+                .setNegativeButton("Tutup", null)
+                .setPositiveButton("Mulai Sekarang") { _, _ ->
+                    val intent = Intent(requireContext(), WorkoutSessionActivity::class.java).apply {
+                        putExtra(WorkoutSessionActivity.EXTRA_START_INDEX, exerciseIndex)
+                    }
+                    startActivity(intent)
+                }
+                .show()
+        }
 
         binding.btnOpenReport.setOnClickListener {
             startActivity(Intent(requireContext(), WorkoutReportActivity::class.java))

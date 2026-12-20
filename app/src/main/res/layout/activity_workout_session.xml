@@ -163,6 +163,15 @@
                     android:scaleType="fitCenter"
                     android:src="@drawable/pushup" />
 
+                <!-- Avatar bergerak untuk gerakan pilates (klik untuk jeda / jalan) -->
+                <com.example.pedro3tia.Workout.PilatesAvatarView
+                    android:id="@+id/avatarExercise"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="Avatar Gerakan Pilates"
+                    android:padding="16dp"
+                    android:visibility="gone" />
+
                 <!-- Mode Panduan (Instruksi & Otot Target) -->
                 <ScrollView
                     android:id="@+id/scrollGuide"
@@ -461,6 +470,14 @@
                 android:padding="24dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/plank" />
+
+            <com.example.pedro3tia.Workout.PilatesAvatarView
+                android:id="@+id/avatarNextExercise"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Avatar Gerakan Berikutnya"
+                android:padding="16dp"
+                android:visibility="gone" />
         </com.google.android.material.card.MaterialCardView>
 
         <!-- LABEL REST & TIMER -->

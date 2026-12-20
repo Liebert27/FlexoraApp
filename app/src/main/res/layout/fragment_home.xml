@@ -26,8 +26,11 @@
 
             <!-- SEARCH -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSearch"
                 android:layout_width="match_parent"
                 android:layout_height="46dp"
+                android:clickable="true"
+                android:focusable="true"
                 app:cardBackgroundColor="@color/slate"
                 app:cardCornerRadius="14dp"
                 app:strokeColor="@color/border"
@@ -128,9 +131,12 @@
                 android:orientation="horizontal">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFocusStrength"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:cardBackgroundColor="@color/slate"
                     app:cardCornerRadius="14dp"
                     app:strokeColor="@color/border"
@@ -166,10 +172,13 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFocusFlex"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:cardBackgroundColor="@color/slate"
                     app:cardCornerRadius="14dp"
                     app:strokeColor="@color/border"
@@ -205,10 +214,13 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardFocusCore"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:cardBackgroundColor="@color/slate"
                     app:cardCornerRadius="14dp"
                     app:strokeColor="@color/border"
@@ -262,9 +274,12 @@
 
                 <!-- CARD 1: CALISTHENICS -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardProgramCalisthenics"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:cardBackgroundColor="@color/slate"
                     app:cardCornerRadius="16dp"
                     app:strokeColor="@color/border"
@@ -337,10 +352,13 @@
 
                 <!-- CARD 2: PILATES -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardProgramPilates"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
                     app:cardBackgroundColor="@color/slate"
                     app:cardCornerRadius="16dp"
                     app:strokeColor="@color/border"
@@ -561,6 +579,85 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="Belanja matras, push-up bar &amp; lainnya di Shopee"
+                            android:textColor="@color/muted_gray"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="@color/lime"
+                        android:textSize="26sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- KOMUNITAS FLEXORA (REST API / SUPABASE) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="Komunitas Flexora"
+                android:textColor="@color/off_white"
+                android:textSize="17sp" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardKomunitasFlexora"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="18dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/slate"
+                app:cardCornerRadius="16dp"
+                app:strokeColor="@color/border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        app:cardBackgroundColor="@color/charcoal"
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp">
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Komunitas Flexora"
+                            android:padding="13dp"
+                            android:src="@drawable/ic_community"
+                            app:tint="@color/lime" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Tips &amp; Cerita Latihan"
+                            android:textColor="@color/off_white"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Bagikan tips &amp; pengalaman online dengan pengguna lain"
                             android:textColor="@color/muted_gray"
                             android:textSize="11sp" />
                     </LinearLayout>

@@ -25,7 +25,11 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
 
     private lateinit var binding: ActivityWorkoutSessionBinding
 
-    private val exercises = CalisthenicsWorkoutData.getExercises()
+    // Program yang dijalankan: Calisthenics (default) atau Pilates
+    private val isPilates by lazy { intent.getStringExtra(EXTRA_PROGRAM) == PROGRAM_PILATES }
+    private val exercises by lazy {
+        if (isPilates) PilatesWorkoutData.getExercises() else CalisthenicsWorkoutData.getExercises()
+    }
     private var currentIndex = 0
     private var isRestMode = false
     private var isAnimationTabSelected = true
@@ -47,6 +51,8 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
 
     companion object {
         const val EXTRA_START_INDEX = "extra_start_index"
+        const val EXTRA_PROGRAM = "extra_program"
+        const val PROGRAM_PILATES = "pilates"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -121,6 +127,12 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
             showExerciseInfoDialog(exercises[currentIndex])
         }
 
+        // Klik avatar pilates: hentikan / jalankan lagi gerakannya
+        binding.avatarExercise.setOnClickListener {
+            if (binding.avatarExercise.isPlaying) binding.avatarExercise.stop()
+            else binding.avatarExercise.start()
+        }
+
         // Tombol utama: SELESAI (untuk REPS) atau JEDA/LANJUTKAN (untuk TIMER)
         binding.btnPrimaryAction.setOnClickListener {
             val exercise = exercises[currentIndex]
@@ -179,7 +191,9 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
             binding.tabGuide.setCardBackgroundColor(Color.TRANSPARENT)
             binding.tvTabGuide.setTextColor(mutedColor)
 
-            binding.imgExercise.visibility = View.VISIBLE
+            val hasAvatar = exercises[currentIndex].pilatesMove != null
+            binding.imgExercise.visibility = if (hasAvatar) View.GONE else View.VISIBLE
+            binding.avatarExercise.visibility = if (hasAvatar) View.VISIBLE else View.GONE
             binding.scrollGuide.visibility = View.GONE
             binding.cardExerciseMedia.setCardBackgroundColor(Color.WHITE)
         } else {
@@ -189,6 +203,7 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
             binding.tvTabGuide.setTextColor(charcoalColor)
 
             binding.imgExercise.visibility = View.GONE
+            binding.avatarExercise.visibility = View.GONE
             binding.scrollGuide.visibility = View.VISIBLE
             binding.cardExerciseMedia.setCardBackgroundColor(
                 ContextCompat.getColor(this, R.color.slate)
@@ -212,17 +227,18 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         binding.progressWorkout.progress = progressPercent
         binding.tvStepIndicator.text = "Gerakan ${index + 1} dari ${exercises.size}"
 
-        // Reset ke tab Animasi setiap pindah gerakan
-        selectMediaTab(showAnimation = true)
-
         // Bind data gerakan
         binding.imgExercise.setImageResource(exercise.imageRes)
+        exercise.pilatesMove?.let { binding.avatarExercise.setMove(it) }
         binding.tvExerciseName.text = exercise.name
         binding.tvGuideMuscles.text = exercise.targetMuscles
         binding.tvGuideSteps.text = exercise.steps
             .mapIndexed { i, step -> "${i + 1}. $step" }
             .joinToString("\n\n")
         binding.tvGuideBreathing.text = exercise.breathingTip
+
+        // Reset ke tab Animasi setiap pindah gerakan
+        selectMediaTab(showAnimation = true)
 
         // Tombol Previous aktif/nonaktif
         binding.btnPrevious.isEnabled = index > 0
@@ -259,6 +275,13 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         binding.tvNextProgress.text = "Selanjutnya ${nextIndex + 1}/${exercises.size}"
         binding.tvNextExerciseTitle.text = "${nextExercise.name}  ${nextExercise.shortTargetLabel()}"
         binding.imgNextExercise.setImageResource(nextExercise.imageRes)
+        val nextMove = nextExercise.pilatesMove
+        binding.imgNextExercise.visibility = if (nextMove != null) View.GONE else View.VISIBLE
+        binding.avatarNextExercise.visibility = if (nextMove != null) View.VISIBLE else View.GONE
+        if (nextMove != null) {
+            binding.avatarNextExercise.setMove(nextMove)
+            binding.avatarNextExercise.start()
+        }
 
         remainingMillis = CalisthenicsWorkoutData.DEFAULT_REST_SECONDS * 1000L
         updateTimerText(remainingMillis, isRest = true)
@@ -368,8 +391,14 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
         }
 
         val intent = Intent(this, WorkoutCompletedActivity::class.java).apply {
-            putExtra(WorkoutCompletedActivity.EXTRA_PROGRAM_NAME, CalisthenicsWorkoutData.PROGRAM_NAME)
-            putExtra(WorkoutCompletedActivity.EXTRA_CATEGORY, CalisthenicsWorkoutData.PROGRAM_CATEGORY)
+            putExtra(
+                WorkoutCompletedActivity.EXTRA_PROGRAM_NAME,
+                if (isPilates) PilatesWorkoutData.PROGRAM_NAME else CalisthenicsWorkoutData.PROGRAM_NAME
+            )
+            putExtra(
+                WorkoutCompletedActivity.EXTRA_CATEGORY,
+                if (isPilates) PilatesWorkoutData.PROGRAM_CATEGORY else CalisthenicsWorkoutData.PROGRAM_CATEGORY
+            )
             putExtra(WorkoutCompletedActivity.EXTRA_COMPLETED_COUNT, completedCount)
             putExtra(WorkoutCompletedActivity.EXTRA_TOTAL_COUNT, exercises.size)
             putExtra(WorkoutCompletedActivity.EXTRA_DURATION_SECONDS, elapsedSeconds)
@@ -401,11 +430,14 @@ class WorkoutSessionActivity : AppCompatActivity(), TextToSpeech.OnInitListener 
             interpolator = AccelerateDecelerateInterpolator()
             start()
         }
+        if (exercises[currentIndex].pilatesMove != null) binding.avatarExercise.start()
     }
 
     private fun stopIllustrationPulse() {
         pulseAnimator?.cancel()
         pulseAnimator = null
+        binding.avatarExercise.stop()
+        binding.avatarNextExercise.stop()
         binding.imgExercise.scaleX = 1f
         binding.imgExercise.scaleY = 1f
     }

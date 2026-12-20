@@ -32,6 +32,7 @@ class WorkoutReportActivity : AppCompatActivity() {
     private lateinit var adapter: WorkoutReportAdapter
     private val reportList = mutableListOf<WorkoutReportEntity>()
     private var highlightedReportId: Int = -1
+    private var currentCategory: String = CalisthenicsWorkoutData.PROGRAM_CATEGORY
 
     private val dateFormatter = SimpleDateFormat("dd MMM yyyy • HH:mm", Locale.forLanguageTag("id-ID"))
 
@@ -67,7 +68,12 @@ class WorkoutReportActivity : AppCompatActivity() {
         binding.btnBack.setOnClickListener { finish() }
 
         binding.btnStartAgain.setOnClickListener {
-            startActivity(Intent(this, WorkoutSessionActivity::class.java))
+            val intent = Intent(this, WorkoutSessionActivity::class.java).apply {
+                if (currentCategory.equals(PilatesWorkoutData.PROGRAM_CATEGORY, ignoreCase = true)) {
+                    putExtra(WorkoutSessionActivity.EXTRA_PROGRAM, WorkoutSessionActivity.PROGRAM_PILATES)
+                }
+            }
+            startActivity(intent)
             finish()
         }
     }
@@ -116,6 +122,7 @@ class WorkoutReportActivity : AppCompatActivity() {
     }
 
     private fun bindLatestSessionCard(report: WorkoutReportEntity) {
+        currentCategory = report.category
         binding.cardLatestSession.visibility = View.VISIBLE
         binding.tvLatestDate.text = dateFormatter.format(Date(report.completedAt))
         binding.tvLatestProgram.text = "${report.category} — ${report.programName}"

@@ -39,6 +39,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".PilatesDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".Tutorial.TutorialActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -62,6 +66,13 @@
         <activity
             android:name=".Store.StoreActivity"
             android:exported="false" />
+        <activity
+            android:name=".Komunitas.KomunitasActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Komunitas.KomunitasFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

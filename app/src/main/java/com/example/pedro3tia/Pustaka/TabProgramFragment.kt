@@ -1,12 +1,14 @@
 package com.example.pedro3tia.Pustaka
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
+import com.example.pedro3tia.PilatesDetailActivity
+import com.example.pedro3tia.ProgramDetailActivity
 import com.example.pedro3tia.R
 import com.example.pedro3tia.databinding.FragmentTabListBinding
 
@@ -30,11 +32,12 @@ class TabProgramFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val pustakaAdapter = PustakaAdapter(pustakaList) { selectedItem ->
-            Toast.makeText(
-                requireContext(),
-                "Anda memilih ${selectedItem.judul}",
-                Toast.LENGTH_SHORT
-            ).show()
+            val targetActivity = if (selectedItem.judul.contains("Flexibility", ignoreCase = true)) {
+                PilatesDetailActivity::class.java
+            } else {
+                ProgramDetailActivity::class.java
+            }
+            startActivity(Intent(requireContext(), targetActivity))
         }
         binding.rvList.apply {
             // Mode Grid 2 kolom
